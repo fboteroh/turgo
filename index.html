@@ -1,0 +1,1882 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador Turbina Turgo | CI3001 - Termofluidos 2 | Universidad EAFIT</title>
+  <style>/* Tailwind CSS v3.4.17 compilado (sin dependencias externas) */
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.absolute{position:absolute}.relative{position:relative}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-2\.5{margin-bottom:.625rem}.mb-3{margin-bottom:.75rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-11{height:2.75rem}.h-2{height:.5rem}.h-2\.5{height:.625rem}.h-4{height:1rem}.h-7{height:1.75rem}.h-\[330px\]{height:330px}.h-\[380px\]{height:380px}.h-\[430px\]{height:430px}.min-h-screen{min-height:100vh}.w-11{width:2.75rem}.w-2{width:.5rem}.w-2\.5{width:.625rem}.w-4{width:1rem}.w-7{width:1.75rem}.w-full{width:100%}.min-w-\[150px\]{min-width:150px}.max-w-\[1600px\]{max-width:1600px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-help{cursor:help}.cursor-pointer{cursor:pointer}.resize{resize:both}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-slate-100>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(241 245 249/var(--tw-divide-opacity,1))}.divide-slate-200>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(226 232 240/var(--tw-divide-opacity,1))}.self-start{align-self:flex-start}.self-end{align-self:flex-end}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.rounded-tl-lg{border-top-left-radius:.5rem}.rounded-tr-lg{border-top-right-radius:.5rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-b-4{border-bottom-width:4px}.border-t{border-top-width:1px}.border-\[\#f2a900\]{--tw-border-opacity:1;border-color:rgb(242 169 0/var(--tw-border-opacity,1))}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77/var(--tw-border-opacity,1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208/var(--tw-border-opacity,1))}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(110 231 183/var(--tw-border-opacity,1))}.border-indigo-200{--tw-border-opacity:1;border-color:rgb(199 210 254/var(--tw-border-opacity,1))}.border-rose-300{--tw-border-opacity:1;border-color:rgb(253 164 175/var(--tw-border-opacity,1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253/var(--tw-border-opacity,1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-200\/80{border-color:rgba(226,232,240,.8)}.border-slate-200\/90{border-color:rgba(226,232,240,.9)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1))}.border-white\/15{border-color:hsla(0,0%,100%,.15)}.border-white\/20{border-color:hsla(0,0%,100%,.2)}.bg-\[\#002855\]{--tw-bg-opacity:1;background-color:rgb(0 40 85/var(--tw-bg-opacity,1))}.bg-\[\#005596\]{--tw-bg-opacity:1;background-color:rgb(0 85 150/var(--tw-bg-opacity,1))}.bg-\[\#00a3e0\]{--tw-bg-opacity:1;background-color:rgb(0 163 224/var(--tw-bg-opacity,1))}.bg-\[\#10b981\]{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-\[\#ef4444\]{--tw-bg-opacity:1;background-color:rgb(239 68 68/var(--tw-bg-opacity,1))}.bg-\[\#f2a900\]{--tw-bg-opacity:1;background-color:rgb(242 169 0/var(--tw-bg-opacity,1))}.bg-\[\#f59e0b\]{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255/var(--tw-bg-opacity,1))}.bg-orange-100{--tw-bg-opacity:1;background-color:rgb(255 237 213/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255/var(--tw-bg-opacity,1))}.bg-sky-50\/60{background-color:rgba(240,249,255,.6)}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/10{background-color:hsla(0,0%,100%,.1)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.from-\[\#001a38\]{--tw-gradient-from:#001a38 var(--tw-gradient-from-position);--tw-gradient-to:rgba(0,26,56,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-\[\#002855\]{--tw-gradient-from:#002855 var(--tw-gradient-from-position);--tw-gradient-to:rgba(0,40,85,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-\[\#002855\]{--tw-gradient-to:rgba(0,40,85,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#002855 var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-\[\#00447c\]{--tw-gradient-to:#00447c var(--tw-gradient-to-position)}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.pb-1\.5{padding-bottom:.375rem}.pb-2{padding-bottom:.5rem}.pb-2\.5{padding-bottom:.625rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:JetBrains Mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.font-sans{font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.text-\[\#001a38\]{--tw-text-opacity:1;color:rgb(0 26 56/var(--tw-text-opacity,1))}.text-\[\#002855\]{--tw-text-opacity:1;color:rgb(0 40 85/var(--tw-text-opacity,1))}.text-\[\#005596\]{--tw-text-opacity:1;color:rgb(0 85 150/var(--tw-text-opacity,1))}.text-\[\#00a3e0\]{--tw-text-opacity:1;color:rgb(0 163 224/var(--tw-text-opacity,1))}.text-\[\#f2a900\]{--tw-text-opacity:1;color:rgb(242 169 0/var(--tw-text-opacity,1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6/var(--tw-text-opacity,1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15/var(--tw-text-opacity,1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70/var(--tw-text-opacity,1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59/var(--tw-text-opacity,1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202/var(--tw-text-opacity,1))}.text-orange-800{--tw-text-opacity:1;color:rgb(154 52 18/var(--tw-text-opacity,1))}.text-rose-800{--tw-text-opacity:1;color:rgb(159 18 57/var(--tw-text-opacity,1))}.text-sky-200{--tw-text-opacity:1;color:rgb(186 230 253/var(--tw-text-opacity,1))}.text-sky-200\/80{color:rgba(186,230,253,.8)}.text-sky-600{--tw-text-opacity:1;color:rgb(2 132 199/var(--tw-text-opacity,1))}.text-sky-800{--tw-text-opacity:1;color:rgb(7 89 133/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.accent-\[\#005596\]{accent-color:#005596}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgba(0,0,0,.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color)}.shadow-inner,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.outline{outline-style:solid}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.hover\:bg-\[\#002855\]:hover{--tw-bg-opacity:1;background-color:rgb(0 40 85/var(--tw-bg-opacity,1))}.hover\:bg-amber-100:hover{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.hover\:bg-white\/20:hover{background-color:hsla(0,0%,100%,.2)}@media (min-width:640px){.sm\:inline{display:inline}.sm\:h-\[360px\]{height:360px}.sm\:h-\[420px\]{height:420px}.sm\:h-\[480px\]{height:480px}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:p-4{padding:1rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}.md\:self-center{align-self:center}}@media (min-width:1024px){.lg\:col-span-4{grid-column:span 4/span 4}.lg\:col-span-8{grid-column:span 8/span 8}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}}@media (min-width:1280px){.xl\:col-span-3{grid-column:span 3/span 3}.xl\:col-span-5{grid-column:span 5/span 5}.xl\:col-span-7{grid-column:span 7/span 7}.xl\:col-span-9{grid-column:span 9/span 9}.xl\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.xl\:grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}}</style>
+  <style>
+    /* Estilos personalizados de precisión para el laboratorio virtual */
+    body {
+      font-family: 'Inter', ui-sans-serif, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+
+    /* Sliders personalizados estilo instrumentación de laboratorio */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: #cbd5e1;
+      border-radius: 999px;
+      outline: none;
+      transition: background 0.2s;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #005596;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 5px rgba(0, 40, 85, 0.35);
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+      background: #00a3e0;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #005596;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 5px rgba(0, 40, 85, 0.35);
+      cursor: pointer;
+    }
+
+    /* Tipografía matemática limpia sin dependencias externas */
+    .math-eq {
+      font-family: 'Times New Roman', Georgia, serif;
+      font-style: italic;
+      letter-spacing: 0.02em;
+    }
+    .math-vec {
+      position: relative;
+      display: inline-block;
+      font-style: italic;
+      font-family: 'Times New Roman', Georgia, serif;
+    }
+    .math-vec::after {
+      content: "→";
+      position: absolute;
+      top: -0.68em;
+      left: 0.05em;
+      font-size: 0.72em;
+      font-style: normal;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.2em;
+      font-size: 0.9em;
+    }
+    .frac > span:first-child {
+      border-bottom: 1px solid currentColor;
+      padding: 0 0.2em;
+    }
+    .frac > span:last-child {
+      padding: 0 0.2em;
+    }
+
+    /* Canvas responsivo sin distorsión */
+    .sim-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 0.75rem;
+    }
+
+    /* Scrollbar sutil */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-100 text-slate-800">
+
+  <!-- ENCABEZADO INSTITUCIONAL EAFIT -->
+  <header class="bg-gradient-to-r from-[#001a38] via-[#002855] to-[#00447c] text-white shadow-lg border-b-4 border-[#f2a900]">
+    <div class="max-w-[1600px] mx-auto px-4 py-3 flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+      <div class="flex items-center gap-3.5">
+        <!-- Ícono técnico SVG de rodete hidráulico -->
+        <div class="w-11 h-11 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0 shadow-inner">
+          <svg class="w-7 h-7 text-[#00a3e0]" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="18" cy="18" r="13" stroke-dasharray="3 2" />
+            <circle cx="18" cy="18" r="5" fill="#f2a900" stroke="none" />
+            <path d="M18 2 C22 5, 22 9, 18 11" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M34 18 C31 22, 27 22, 25 18" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M18 34 C14 31, 14 27, 18 25" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M2 18 C5 14, 9 14, 11 18" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M3 7 L14 12" stroke="#00a3e0" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#f2a900] text-[#001a38]">
+              Universidad EAFIT
+            </span>
+            <span class="text-xs font-medium text-sky-200 tracking-wide">
+              Escuela de Ciencias Aplicadas e Ingeniería • Ingeniería Mecánica
+            </span>
+          </div>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white mt-0.5">
+            Laboratorio Virtual: Turbina de Impulso Tipo Turgo <span class="text-[#00a3e0] font-normal hidden sm:inline">| CI3001 - Termofluidos 2</span>
+          </h1>
+        </div>
+      </div>
+
+      <!-- Indicadores rápidos en cabecera -->
+      <div class="flex flex-wrap items-center gap-2 self-end md:self-center">
+        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-lg px-3 py-1.5 text-xs">
+          <span class="text-sky-200 block text-[11px] uppercase">Fluido de Trabajo</span>
+          <span class="font-mono font-semibold text-white">Agua (20°C) • ρ = 998 kg/m³</span>
+        </div>
+        <button id="btnResetDefault" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold text-white transition flex items-center gap-1.5 cursor-pointer" title="Restaurar parámetros nominales de laboratorio">
+          <svg class="w-4 h-4 text-[#f2a900]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          Valores Nominales
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <main class="flex-1 max-w-[1600px] w-full mx-auto p-3 sm:p-4 grid grid-cols-1 lg:grid-cols-12 gap-4">
+
+    <!-- PANEL IZQUIERDO: CONTROLES DE DISEÑO Y OPERACIÓN (4 columnas en desktop) -->
+    <aside class="lg:col-span-4 xl:col-span-3 flex flex-col gap-3">
+      
+      <!-- Tarjeta de Controles Hidráulicos y Geométricos -->
+      <section class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-4">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2.5 mb-3">
+          <h2 class="text-sm font-bold text-[#002855] uppercase tracking-wider flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[#00a3e0]"></span>
+            Parámetros de Operación y Diseño
+          </h2>
+          <span class="text-[11px] font-mono bg-slate-100 text-slate-600 px-2 py-0.5 rounded">SI</span>
+        </div>
+
+        <div class="space-y-4">
+          <!-- 1. Altura Neta H -->
+          <div>
+            <div class="flex justify-between items-center text-xs mb-1">
+              <label for="sliderH" class="font-semibold text-slate-700 flex items-center gap-1" title="Energía específica disponible en la entrada del inyector (descontando pérdidas en tubería forzada)">
+                Altura neta (<span class="math-eq font-bold">H</span>)
+                <span class="text-slate-400 cursor-help" title="Determina la velocidad teórica del chorro mediante Torricelli: V₁ = Cv·√(2gH)">ⓘ</span>
+              </label>
+              <span class="font-mono font-bold text-[#005596] bg-sky-50 px-2 py-0.5 rounded border border-sky-200">
+                <span id="valH">90</span> m
+              </span>
+            </div>
+            <input type="range" id="sliderH" min="10" max="250" step="1" value="90" />
+            <div class="flex justify-between text-[11px] text-slate-400 font-mono mt-0.5">
+              <span>10 m</span>
+              <span>130 m</span>
+              <span>250 m</span>
+            </div>
+          </div>
+
+          <!-- 2. Diámetro del chorro d_j (acoplado con Caudal Q) -->
+          <div>
+            <div class="flex justify-between items-center text-xs mb-1">
+              <label for="sliderDj" class="font-semibold text-slate-700 flex items-center gap-1" title="Regulado por la válvula de aguja (spear valve) dentro de la tobera">
+                Diámetro del chorro (<span class="math-eq font-bold">d<sub>j</sub></span>)
+                <span class="text-slate-400 cursor-help" title="Acoplado al caudal volumétrico mediante Q = (π/4)·dj²·V₁">ⓘ</span>
+              </label>
+              <div class="text-right">
+                <span class="font-mono font-bold text-[#005596] bg-sky-50 px-2 py-0.5 rounded border border-sky-200">
+                  <span id="valDj">55</span> mm
+                </span>
+              </div>
+            </div>
+            <input type="range" id="sliderDj" min="15" max="140" step="1" value="55" />
+            <div class="flex justify-between items-center text-[11px] text-slate-500 mt-1 bg-slate-50 px-2 py-1 rounded border border-slate-100">
+              <span>Caudal acoplado (<span class="math-eq">Q</span>):</span>
+              <span class="font-mono font-semibold text-slate-800"><span id="valQ_coupled">0.0978</span> m³/s (<span id="valQLs">97.8</span> L/s)</span>
+            </div>
+          </div>
+
+          <!-- 3. Diámetro medio del rodete D -->
+          <div>
+            <div class="flex justify-between items-center text-xs mb-1">
+              <label for="sliderD" class="font-semibold text-slate-700 flex items-center gap-1">
+                Diámetro medio rodete (<span class="math-eq font-bold">D</span>)
+                <span class="text-slate-400 cursor-help" title="Diámetro al círculo primitivo donde incide el eje del chorro. En Turgo se recomienda D/dj ≥ 6">ⓘ</span>
+              </label>
+              <span class="font-mono font-bold text-[#005596] bg-sky-50 px-2 py-0.5 rounded border border-sky-200">
+                <span id="valD">0.50</span> m
+              </span>
+            </div>
+            <input type="range" id="sliderD" min="0.20" max="1.50" step="0.01" value="0.50" />
+            <!-- Alerta dinámica relación D/dj -->
+            <div id="ratioAlert" class="mt-1.5 text-[11px] px-2.5 py-1 rounded-lg border flex items-center justify-between bg-emerald-50 border-emerald-200 text-emerald-800">
+              <span>Relación geométrica <span class="math-eq font-bold">D / d<sub>j</sub></span>:</span>
+              <span class="font-mono font-bold" id="valRatioDdj">9.09 (Rango recomendado 6–10)</span>
+            </div>
+          </div>
+
+          <!-- 4. Velocidad de giro N (RPM) -->
+          <div class="pt-1 border-t border-slate-100">
+            <div class="flex justify-between items-center text-xs mb-1">
+              <label for="sliderN" class="font-semibold text-slate-700 flex items-center gap-1">
+                Velocidad de giro (<span class="math-eq font-bold">N</span>)
+              </label>
+              <span class="font-mono font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-200">
+                <span id="valN">830</span> RPM
+              </span>
+            </div>
+            <input type="range" id="sliderN" min="0" max="2700" step="1" value="830" />
+            <div class="flex justify-between text-[11px] text-slate-400 font-mono mt-0.5">
+              <span>0 (Frenado)</span>
+              <span id="lblNopt">Óptimo: ~829 RPM</span>
+              <span id="lblNmax">2700</span>
+            </div>
+            <p id="lblNrun" class="text-[11px] text-slate-500 mt-1 leading-snug">Embalamiento (modelo ideal, Fu = 0): ~2450 RPM. En máquinas reales es menor por ventilación y fricción de disco.</p>
+            <div class="grid grid-cols-2 gap-1.5 mt-2">
+              <button id="btnOptimum" class="py-1.5 px-2 bg-[#005596] hover:bg-[#002855] text-white text-xs font-semibold rounded-lg shadow-sm transition cursor-pointer flex items-center justify-center gap-1">
+                <span>⚡ Ajustar a η<sub>max</sub> óptimo</span>
+              </button>
+              <button id="btnStall" class="py-1.5 px-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg border border-slate-300 transition cursor-pointer">
+                🛑 Rotor Bloqueado (N=0)
+              </button>
+            </div>
+          </div>
+
+          <!-- 5. Parámetros de Álabe / Cangilón (Acordeón o compacto) -->
+          <div class="pt-2 border-t border-slate-100 space-y-3">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Geometría Hidrodinámica del Cangilón</p>
+            
+            <!-- Ángulo de ataque alpha_1 -->
+            <div>
+              <div class="flex justify-between items-center text-xs mb-1">
+                <label for="sliderAlpha1" class="font-medium text-slate-700">
+                  Ángulo de ataque chorro (<span class="math-eq font-bold">α<sub>1</sub></span>)
+                </label>
+                <span class="font-mono font-semibold text-slate-800"><span id="valAlpha1">20.0</span>°</span>
+              </div>
+              <input type="range" id="sliderAlpha1" min="15" max="25" step="0.5" value="20" />
+            </div>
+
+            <!-- Ángulo de salida relativo beta_2 -->
+            <div>
+              <div class="flex justify-between items-center text-xs mb-1">
+                <label for="sliderBeta2" class="font-medium text-slate-700">
+                  Ángulo salida cangilón (<span class="math-eq font-bold">β<sub>2</sub></span>)
+                </label>
+                <span class="font-mono font-semibold text-slate-800"><span id="valBeta2">18.0</span>°</span>
+              </div>
+              <input type="range" id="sliderBeta2" min="10" max="30" step="0.5" value="18" />
+            </div>
+
+            <!-- Factor de fricción k = W2/W1 -->
+            <div>
+              <div class="flex justify-between items-center text-xs mb-1">
+                <label for="sliderK" class="font-medium text-slate-700" title="Relación entre velocidad relativa de salida y entrada (W₂ = k·W₁). k=1 implica flujo sin fricción en el álabe.">
+                  Coef. fricción álabe (<span class="math-eq font-bold">k = W<sub>2</sub>/W<sub>1</sub></span>)
+                </label>
+                <span class="font-mono font-semibold text-slate-800"><span id="valK">0.92</span></span>
+              </div>
+              <input type="range" id="sliderK" min="0.80" max="1.00" step="0.01" value="0.92" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tarjeta de Controles de Visualización -->
+      <section class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-4">
+        <h3 class="text-xs font-bold text-[#002855] uppercase tracking-wider mb-2.5">Capas y Control de Animación</h3>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <label class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-200 cursor-pointer hover:bg-slate-100 transition">
+            <input type="checkbox" id="chkVectors" checked class="accent-[#005596] w-4 h-4 rounded" />
+            <span class="font-medium text-slate-700">Vectores (<span class="math-eq">V, U, W</span>)</span>
+          </label>
+          <label class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-200 cursor-pointer hover:bg-slate-100 transition">
+            <input type="checkbox" id="chkForces" checked class="accent-[#005596] w-4 h-4 rounded" />
+            <span class="font-medium text-slate-700">Fuerzas (<span class="math-eq">F<sub>u</sub>, F<sub>a</sub></span>)</span>
+          </label>
+          <label class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-200 cursor-pointer hover:bg-slate-100 transition">
+            <input type="checkbox" id="chkSlowMo" class="accent-[#005596] w-4 h-4 rounded" />
+            <span class="font-medium text-slate-700">Cámara lenta (0.2×)</span>
+          </label>
+          <button id="btnPlayPause" class="flex items-center justify-center gap-1.5 p-2 rounded-lg bg-amber-50 border border-amber-300 text-amber-900 font-semibold hover:bg-amber-100 transition cursor-pointer">
+            <span id="iconPlayPause">⏸</span>
+            <span id="txtPlayPause">Pausar</span>
+          </button>
+        </div>
+      </section>
+
+    </aside>
+
+    <!-- ÁREA PRINCIPAL DERECHA: TELEMETRÍA + PESTAÑAS INTERACTIVAS (8 columnas en desktop) -->
+    <div class="lg:col-span-8 xl:col-span-9 flex flex-col gap-3">
+
+      <!-- BARRA DE TELEMETRÍA EN TIEMPO REAL (KPIs) -->
+      <section class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-2.5">
+        <!-- Velocidad Chorro V1 -->
+        <div class="bg-white rounded-xl p-3 border border-slate-200 shadow-sm">
+          <div class="text-[11px] text-slate-500 font-medium flex justify-between">
+            <span>Vel. Chorro (<span class="math-eq">V<sub>1</sub></span>)</span>
+            <span class="text-sky-600 font-mono">C<sub>v</sub>=0.98</span>
+          </div>
+          <div class="text-lg font-mono font-bold text-[#002855] mt-0.5">
+            <span id="kpiV1">41.18</span> <span class="text-xs font-normal text-slate-500">m/s</span>
+          </div>
+          <div class="text-[11px] text-slate-400 font-mono mt-0.5">U = <span id="kpiU">21.73</span> m/s</div>
+        </div>
+
+        <!-- Relación de velocidades phi -->
+        <div class="bg-white rounded-xl p-3 border border-slate-200 shadow-sm">
+          <div class="text-[11px] text-slate-500 font-medium flex justify-between">
+            <span>Relación (<span class="math-eq">ϕ = U/V<sub>1</sub></span>)</span>
+            <span id="badgePhi" class="text-[11px] px-1.5 rounded bg-emerald-100 text-emerald-800 font-semibold">Zona Óptima</span>
+          </div>
+          <div class="text-lg font-mono font-bold text-indigo-700 mt-0.5">
+            <span id="kpiPhi">0.528</span>
+          </div>
+          <div class="text-[11px] text-slate-400 font-mono mt-0.5">ϕ<sub>opt</sub> = <span id="kpiPhiOpt">0.527</span></div>
+        </div>
+
+        <!-- Fuerza Tangencial Fu -->
+        <div class="bg-white rounded-xl p-3 border border-slate-200 shadow-sm">
+          <div class="text-[11px] text-slate-500 font-medium">Fuerza Tangencial (<span class="math-eq">F<sub>u</sub></span>)</div>
+          <div class="text-lg font-mono font-bold text-emerald-700 mt-0.5">
+            <span id="kpiFu">3.54</span> <span class="text-xs font-normal text-slate-500">kN</span>
+          </div>
+          <div class="text-[11px] text-slate-400 font-mono mt-0.5">Impulso motor</div>
+        </div>
+
+        <!-- Fuerza Axial Fa -->
+        <div class="bg-white rounded-xl p-3 border border-slate-200 shadow-sm">
+          <div class="text-[11px] text-slate-500 font-medium">Empuje Axial (<span class="math-eq">F<sub>a</sub></span>)</div>
+          <div class="text-lg font-mono font-bold text-amber-600 mt-0.5">
+            <span id="kpiFa">0.76</span> <span class="text-xs font-normal text-slate-500">kN</span>
+          </div>
+          <div class="text-[11px] text-slate-400 font-mono mt-0.5">Carga a rodamiento</div>
+        </div>
+
+        <!-- Torque T -->
+        <div class="bg-white rounded-xl p-3 border border-slate-200 shadow-sm">
+          <div class="text-[11px] text-slate-500 font-medium">Torque en Eje (<span class="math-eq">T</span>)</div>
+          <div class="text-lg font-mono font-bold text-[#002855] mt-0.5">
+            <span id="kpiTorque">885.4</span> <span class="text-xs font-normal text-slate-500">N·m</span>
+          </div>
+          <div class="text-[11px] text-slate-400 font-mono mt-0.5">ω = <span id="kpiOmega">86.9</span> rad/s</div>
+        </div>
+
+        <!-- Potencia y Eficiencia -->
+        <div class="bg-gradient-to-br from-[#002855] to-[#00447c] text-white rounded-xl p-3 shadow-sm">
+          <div class="text-[11px] text-sky-200 font-medium flex justify-between">
+            <span>Potencia (<span class="math-eq">P</span>)</span>
+            <span class="font-mono font-bold text-[#f2a900]">η<sub>h</sub> = <span id="kpiEta">89.2</span>%</span>
+          </div>
+          <div class="text-lg font-mono font-bold text-white mt-0.5">
+            <span id="kpiPower">76.96</span> <span class="text-xs font-normal text-sky-200">kW</span>
+          </div>
+          <div class="text-[11px] text-sky-200/80 font-mono mt-0.5">P<sub>hid</sub> = <span id="kpiPhid">86.2</span> kW</div>
+        </div>
+      </section>
+
+      <!-- NAVEGACIÓN DE PESTAÑAS PEDAGÓGICAS -->
+      <nav role="tablist" aria-label="Vistas del simulador" class="bg-white rounded-xl p-1.5 shadow-sm border border-slate-200 flex flex-wrap gap-1">
+        <button role="tab" aria-controls="tab-sim" aria-selected="true" data-tab="tab-sim" class="tab-btn active flex-1 min-w-[150px] py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 bg-[#002855] text-white shadow-sm cursor-pointer">
+          <span>1. Simulación Física & Flujo 3D</span>
+        </button>
+        <button role="tab" aria-controls="tab-vec" aria-selected="false" data-tab="tab-vec" class="tab-btn flex-1 min-w-[150px] py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition flex items-center justify-center gap-2 cursor-pointer">
+          <span>2. Triángulos & Volumen de Control</span>
+        </button>
+        <button role="tab" aria-controls="tab-curves" aria-selected="false" data-tab="tab-curves" class="tab-btn flex-1 min-w-[150px] py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition flex items-center justify-center gap-2 cursor-pointer">
+          <span>3. Curvas Características & Pelton</span>
+        </button>
+        <button role="tab" aria-controls="tab-lab" aria-selected="false" data-tab="tab-lab" class="tab-btn flex-1 min-w-[150px] py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition flex items-center justify-center gap-2 cursor-pointer">
+          <span>4. Reto de Diseño EAFIT</span>
+        </button>
+      </nav>
+
+      <!-- CONTENIDO DE LAS 4 VISTAS -->
+      <div class="flex-1 bg-white rounded-2xl shadow-sm border border-slate-200/90 p-3 sm:p-4 flex flex-col">
+
+        <!-- ===================================================================== -->
+        <!-- VISTA 1: SIMULACIÓN FÍSICA & VISUALIZACIÓN DEL CANGILÓN               -->
+        <!-- ===================================================================== -->
+        <div id="tab-sim" role="tabpanel" class="tab-content flex-1 flex flex-col gap-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-2">
+            <div>
+              <h2 class="text-base font-bold text-[#002855]">Dinámica del Chorro y Deflexión Asimétrica en el Rodete Turgo</h2>
+              <p class="text-xs text-slate-500">
+                Izquierda: Vista frontal del rodete e inyector de aguja. Derecha: Corte transversal del cangilón mostrando la entrada por un flanco (α₁) y descarga por el opuesto (β₂).
+              </p>
+            </div>
+            <div class="flex items-center gap-2 text-[11px] font-mono shrink-0">
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#00a3e0]"></span>V₁</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#10b981]"></span>U</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#f59e0b]"></span>W₁, W₂</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#ef4444]"></span>F<sub>res</sub></span>
+            </div>
+          </div>
+
+          <!-- Canvas Principal de Simulación -->
+          <div class="relative w-full h-[430px] sm:h-[480px] bg-slate-900 rounded-xl overflow-hidden border border-slate-700 shadow-inner">
+            <canvas id="canvasSim" role="img" aria-label="Animación del rodete Turgo, el chorro y la sección del cangilón" class="sim-canvas"></canvas>
+          </div>
+
+          <!-- Nota pedagógica inferior -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs bg-slate-50 p-3 rounded-xl border border-slate-200/80">
+            <div class="flex gap-2">
+              <span class="text-[#005596] font-bold">① Principio de Impulso:</span>
+              <p class="text-slate-600">Toda la energía de presión se convierte en cinética en la tobera (<span class="math-eq">p<sub>1</sub> = p<sub>2</sub> = p<sub>atm</sub></span>). El rodete gira libremente en aire a presión atmosférica.</p>
+            </div>
+            <div class="flex gap-2">
+              <span class="text-[#005596] font-bold">② Ventaja Geométrica:</span>
+              <p class="text-slate-600">Al entrar a <span class="math-eq">α<sub>1</sub> ≈ 20°</span> por un lado y salir por el opuesto, el agua evacuada <strong>no interfiere</strong> con los álabes vecinos, permitiendo chorros más grandes (<span class="math-eq">D/d<sub>j</sub></span> menor que en Pelton).</p>
+            </div>
+            <div class="flex gap-2">
+              <span class="text-amber-700 font-bold">③ Empuje Axial (<span class="math-eq">F<sub>a</sub></span>):</span>
+              <p class="text-slate-600">A diferencia de la Pelton (cuchara doble simétrica), la Turgo genera una componente axial neta que debe ser soportada por cojinetes de empuje en el eje.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- VISTA 2: TRIÁNGULOS DE VELOCIDADES Y VOLUMEN DE CONTROL               -->
+        <!-- ===================================================================== -->
+        <div id="tab-vec" role="tabpanel" class="tab-content hidden flex-1 flex flex-col gap-4">
+          <div class="border-b border-slate-100 pb-2">
+            <h2 class="text-base font-bold text-[#002855]">Análisis Cinemático y Teorema de Transporte de Reynolds (Volumen de Control)</h2>
+            <p class="text-xs text-slate-500">
+              Diagrama vectorial a escala (ajustada automáticamente en cada cambio) a la entrada (1) y salida (2) del cangilón móvil, junto con las ecuaciones de cantidad de movimiento lineal.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+            <!-- Canvas Triángulos de Velocidades -->
+            <div class="xl:col-span-7 flex flex-col gap-2">
+              <div class="relative w-full h-[380px] sm:h-[420px] bg-slate-900 rounded-xl overflow-hidden border border-slate-700">
+                <canvas id="canvasTriangles" role="img" aria-label="Triángulos de velocidades de entrada y salida del cangilón" class="sim-canvas"></canvas>
+              </div>
+              <!-- Tabla numérica de componentes vectoriales -->
+              <div class="overflow-x-auto rounded-xl border border-slate-200">
+                <table class="w-full text-xs text-left">
+                  <thead class="bg-slate-100 text-slate-700 font-semibold border-b border-slate-200">
+                    <tr>
+                      <th class="py-2 px-3">Estación</th>
+                      <th class="py-2 px-3">Vel. Absoluta (<span class="math-eq">V</span>)</th>
+                      <th class="py-2 px-3">Vel. Relativa (<span class="math-eq">W</span>)</th>
+                      <th class="py-2 px-3">Comp. Tangencial (<span class="math-eq">V<sub>u</sub></span>)</th>
+                      <th class="py-2 px-3">Comp. Axial (<span class="math-eq">V<sub>a</sub></span>)</th>
+                      <th class="py-2 px-3">Ángulo Relativo (<span class="math-eq">β</span>)</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 font-mono">
+                    <tr>
+                      <td class="py-2 px-3 font-sans font-bold text-[#005596]">Entrada (1)</td>
+                      <td class="py-2 px-3"><span id="tblV1">41.18</span> m/s</td>
+                      <td class="py-2 px-3"><span id="tblW1">22.05</span> m/s</td>
+                      <td class="py-2 px-3 text-emerald-700 font-semibold"><span id="tblV1u">38.70</span> m/s</td>
+                      <td class="py-2 px-3 text-amber-700"><span id="tblV1a">14.08</span> m/s</td>
+                      <td class="py-2 px-3">β₁ = <span id="tblBeta1">39.7</span>°</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-3 font-sans font-bold text-indigo-700">Salida (2)</td>
+                      <td class="py-2 px-3"><span id="tblV2">6.73</span> m/s</td>
+                      <td class="py-2 px-3"><span id="tblW2">20.29</span> m/s</td>
+                      <td class="py-2 px-3 text-emerald-700 font-semibold"><span id="tblV2u">2.43</span> m/s</td>
+                      <td class="py-2 px-3 text-amber-700"><span id="tblV2a">6.27</span> m/s</td>
+                      <td class="py-2 px-3">β₂ = <span id="tblBeta2">18.0</span>°</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Panel de Ecuaciones de Volumen de Control -->
+            <div class="xl:col-span-5 flex flex-col gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs">
+              <h3 class="font-bold text-sm text-[#002855] border-b border-slate-200 pb-1.5">
+                Ecuaciones del Volumen de Control (Marco Inercial)
+              </h3>
+
+              <div class="space-y-2.5">
+                <div class="bg-white p-2.5 rounded-lg border border-slate-200 shadow-xs">
+                  <div class="text-[11px] font-semibold text-slate-500 mb-1">1. Cinemática en la Entrada y Salida</div>
+                  <div class="font-mono text-[11px] text-slate-800 space-y-1">
+                    <div>V₁ = C<sub>v</sub>√(2gH) = <span id="eqV1" class="font-bold text-[#005596]">41.18</span> m/s</div>
+                    <div>U = ω·R = (π·D·N)/60 = <span id="eqU" class="font-bold text-emerald-700">21.73</span> m/s</div>
+                    <div>W₁u = V₁·cos(α₁) − U = <span id="eqW1u" class="font-bold">16.97</span> m/s</div>
+                    <div>W₁ = √(W₁u² + (V₁·sin α₁)²) = <span id="eqW1" class="font-bold">22.05</span> m/s</div>
+                    <div>W₂ = k · W₁ = <span id="eqW2" class="font-bold">20.29</span> m/s</div>
+                  </div>
+                </div>
+
+                <div class="bg-white p-2.5 rounded-lg border border-slate-200 shadow-xs">
+                  <div class="text-[11px] font-semibold text-slate-500 mb-1">2. Conservación de Cantidad de Movimiento (Fuerzas del Fluido sobre el Cangilón)</div>
+                  <p class="text-[11px] text-slate-600 mb-1.5">
+                    Aplicando <span class="math-vec">F</span> = <span class="math-eq">ṁ</span>(<span class="math-vec">V</span><sub>1</sub> − <span class="math-vec">V</span><sub>2</sub>) en régimen estacionario:
+                  </p>
+                  <div class="font-mono text-[11px] text-slate-800 space-y-1.5 bg-slate-50 p-2 rounded border border-slate-100">
+                    <div>
+                      <span class="font-bold text-emerald-700">F<sub>u</sub></span> = ρ·Q·(V₁u − V₂u) = ρ·Q·(W₁u + W₂·cos β₂)
+                      <br/>&nbsp;&nbsp;&nbsp;= <span id="eqFu" class="font-bold text-emerald-700">3541.6</span> N
+                    </div>
+                    <div>
+                      <span class="font-bold text-amber-700">F<sub>a</sub></span> = ρ·Q·(V₁a − V₂a) = ρ·Q·(V₁·sin α₁ − W₂·sin β₂)
+                      <br/>&nbsp;&nbsp;&nbsp;= <span id="eqFa" class="font-bold text-amber-700">763.3</span> N
+                    </div>
+                  </div>
+                </div>
+
+                <div class="bg-white p-2.5 rounded-lg border border-slate-200 shadow-xs">
+                  <div class="text-[11px] font-semibold text-slate-500 mb-1">3. Transferencia de Energía (Ecuación de Euler)</div>
+                  <div class="font-mono text-[11px] text-slate-800 space-y-1">
+                    <div>T = F<sub>u</sub> · (D/2) = <span id="eqT" class="font-bold text-[#002855]">885.4</span> N·m</div>
+                    <div>P = T · ω = ρ·Q·U·(V₁u − V₂u) = <span id="eqP" class="font-bold text-[#005596]">76.96</span> kW</div>
+                    <div>
+                      η<sub>h</sub> = <span class="frac"><span>2·U·(V₁u − V₂u)</span><span>V₁² / C<sub>v</sub>²</span></span> = <span id="eqEta" class="font-bold text-indigo-700">89.2</span> %
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- VISTA 3: CURVAS CARACTERÍSTICAS & COMPARATIVA PELTON VS TURGO         -->
+        <!-- ===================================================================== -->
+        <div id="tab-curves" role="tabpanel" class="tab-content hidden flex-1 flex flex-col gap-4">
+          <div class="border-b border-slate-100 pb-2">
+            <h2 class="text-base font-bold text-[#002855]">Curvas Características de Desempeño y Selección de Turbina</h2>
+            <p class="text-xs text-slate-500">
+              Variación de la Potencia (<span class="math-eq">P</span>), Torque (<span class="math-eq">T</span>) y Eficiencia Hidráulica (<span class="math-eq">η<sub>h</sub></span>) respecto a la velocidad de giro (<span class="math-eq">N</span>) y relación <span class="math-eq">ϕ = U/V<sub>1</sub></span>.
+            </p>
+          </div>
+
+          <div class="relative w-full h-[330px] sm:h-[360px] bg-slate-900 rounded-xl overflow-hidden border border-slate-700">
+            <canvas id="canvasCurves" role="img" aria-label="Curvas de eficiencia, potencia y torque frente a la velocidad de giro" class="sim-canvas"></canvas>
+          </div>
+
+          <!-- Tabla Comparativa Pedagógica Turgo vs Pelton vs Francis -->
+          <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200">
+            <h3 class="text-xs font-bold text-[#002855] uppercase tracking-wider mb-2">
+              Criterios de Selección Hidráulica: ¿Dónde se ubica la Turbina Turgo?
+            </h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left border-collapse">
+                <thead>
+                  <tr class="bg-[#002855] text-white">
+                    <th class="py-2 px-3 rounded-tl-lg">Parámetro de Diseño</th>
+                    <th class="py-2 px-3">Turbina Pelton</th>
+                    <th class="py-2 px-3 bg-[#005596]">Turbina Turgo (Actual)</th>
+                    <th class="py-2 px-3 rounded-tr-lg">Turbina Francis</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 bg-white">
+                  <tr>
+                    <td class="py-2 px-3 font-semibold text-slate-700">Principio de operación</td>
+                    <td class="py-2 px-3">Impulso (Acción pura)</td>
+                    <td class="py-2 px-3 font-semibold text-[#005596] bg-sky-50/60">Impulso (Acción con flujo axial-tangencial)</td>
+                    <td class="py-2 px-3">Reacción (Grado de reacción ≈ 0.5)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 px-3 font-semibold text-slate-700">Velocidad específica (<span class="math-eq">N<sub>s</sub></span> = N·√P / H<sup>5/4</sup>; N en rpm, P en CV, H en m) <span class="font-normal text-slate-400">— rangos orientativos</span></td>
+                    <td class="py-2 px-3 font-mono">10 – 35 (1 chorro)</td>
+                    <td class="py-2 px-3 font-mono font-semibold text-[#005596] bg-sky-50/60">20 – 70 (1 a 2 chorros)</td>
+                    <td class="py-2 px-3 font-mono">60 – 350</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 px-3 font-semibold text-slate-700">Relación diámetro (<span class="math-eq">D / d<sub>j</sub></span>)</td>
+                    <td class="py-2 px-3 font-mono">10 – 16 (Limitado por interferencia)</td>
+                    <td class="py-2 px-3 font-mono font-semibold text-[#005596] bg-sky-50/60">6 – 10 (Chorro más grande → mayor Q)</td>
+                    <td class="py-2 px-3">No aplica (admisión total)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 px-3 font-semibold text-slate-700">Velocidad de giro (<span class="math-eq">N</span>) para igual <span class="math-eq">H, Q</span></td>
+                    <td class="py-2 px-3">Menor (rodete más grande)</td>
+                    <td class="py-2 px-3 font-semibold text-[#005596] bg-sky-50/60">~1.5× a 2× mayor (acoplamiento directo sin caja multiplicadora)</td>
+                    <td class="py-2 px-3">Alta</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 px-3 font-semibold text-slate-700">Empuje axial (<span class="math-eq">F<sub>a</sub></span>)</td>
+                    <td class="py-2 px-3">Nulo (simetría de doble cuchara)</td>
+                    <td class="py-2 px-3 font-semibold text-amber-700 bg-sky-50/60">Significativo (requiere rodamiento axial)</td>
+                    <td class="py-2 px-3">Alto (requiere sello y cojinete de empuje)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- VISTA 4: RETO DE DISEÑO GUIADO (MODO LABORATORIO EAFIT)               -->
+        <!-- ===================================================================== -->
+        <div id="tab-lab" role="tabpanel" class="tab-content hidden flex-1 flex flex-col gap-4">
+          <div class="border-b border-slate-100 pb-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold text-[#002855]">Retos de Diseño Hidráulico — Práctica de Laboratorio CI3001</h2>
+              <p class="text-xs text-slate-500">
+                Ajusta los controles del panel izquierdo para resolver los siguientes casos de ingeniería aplicados a centrales hidroeléctricas de Antioquia.
+              </p>
+            </div>
+            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300 self-start">
+              Evaluación Interactiva en Tiempo Real
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 flex-1">
+            <!-- Reto 1 -->
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold uppercase px-2 py-0.5 rounded bg-[#002855] text-white">Caso 1 • PCH Oriente Antioqueño</span>
+                  <span id="statusChallenge1" class="text-xs font-bold text-slate-400">Pendiente</span>
+                </div>
+                <h3 class="font-bold text-sm text-slate-800 mb-1.5">Acoplamiento Síncrono a Red (60 Hz)</h3>
+                <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                  Una Pequeña Central Hidroeléctrica (PCH) en San Carlos, Antioquia cuenta con una altura neta <span class="font-mono font-bold">H = 120 m</span>. Diseña el rodete para operar acoplado directamente a un generador síncrono de 4 pares de polos (<span class="font-mono font-bold">N = 900 RPM</span>) maximizando la eficiencia hidráulica (<span class="font-mono font-bold">η<sub>h</sub> ≥ 88%</span>) y manteniendo <span class="font-mono font-bold">D/d<sub>j</sub> ≥ 7</span>.
+                </p>
+                <ul class="text-[11px] font-mono bg-white p-2.5 rounded-lg border border-slate-200 space-y-1 text-slate-700">
+                  <li>• Altura neta: H = 120 m (±2 m)</li>
+                  <li>• Velocidad síncrona: N = 900 RPM</li>
+                  <li>• Eficiencia: η<sub>h</sub> ≥ 88.0%</li>
+                  <li>• Relación geométrica: D / d<sub>j</sub> ≥ 7.0</li>
+                </ul>
+              </div>
+              <button onclick="verifyChallenge(1)" class="w-full py-2 px-3 rounded-lg bg-[#005596] hover:bg-[#002855] text-white text-xs font-semibold transition cursor-pointer shadow-xs">
+                Verificar Diseño Caso 1
+              </button>
+              <div id="feedbackChallenge1" class="hidden text-xs p-2.5 rounded-lg border"></div>
+            </div>
+
+            <!-- Reto 2 -->
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold uppercase px-2 py-0.5 rounded bg-[#002855] text-white">Caso 2 • PCH Suroeste Antioqueño</span>
+                  <span id="statusChallenge2" class="text-xs font-bold text-slate-400">Pendiente</span>
+                </div>
+                <h3 class="font-bold text-sm text-slate-800 mb-1.5">Potencia Objetivo con Caudal Limitado</h3>
+                <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                  Para una pequeña central en Fredonia, cuya concesión limita el caudal a <span class="font-mono font-bold">Q ≤ 185 L/s</span>, con caída <span class="font-mono font-bold">H = 65 m</span>, se requiere entregar una potencia mecánica en el eje de al menos <span class="font-mono font-bold">P ≥ 95 kW</span> utilizando un único inyector, asegurando que el diámetro del rodete no exceda <span class="font-mono font-bold">D ≤ 0.65 m</span> y respetando el criterio <span class="font-mono font-bold">D/d<sub>j</sub> ≥ 6.0</span>.
+                </p>
+                <ul class="text-[11px] font-mono bg-white p-2.5 rounded-lg border border-slate-200 space-y-1 text-slate-700">
+                  <li>• Altura neta: H = 65 m (±2 m)</li>
+                  <li>• Caudal concesionado: Q ≤ 185 L/s</li>
+                  <li>• Potencia eje: P ≥ 95.0 kW</li>
+                  <li>• Diámetro rodete: D ≤ 0.65 m</li>
+                  <li>• Sin interferencia: D / d<sub>j</sub> ≥ 6.0</li>
+                </ul>
+              </div>
+              <button onclick="verifyChallenge(2)" class="w-full py-2 px-3 rounded-lg bg-[#005596] hover:bg-[#002855] text-white text-xs font-semibold transition cursor-pointer shadow-xs">
+                Verificar Diseño Caso 2
+              </button>
+              <div id="feedbackChallenge2" class="hidden text-xs p-2.5 rounded-lg border"></div>
+            </div>
+
+            <!-- Reto 3 -->
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold uppercase px-2 py-0.5 rounded bg-[#002855] text-white">Caso 3 • Diseño Mecánico Eje</span>
+                  <span id="statusChallenge3" class="text-xs font-bold text-slate-400">Pendiente</span>
+                </div>
+                <h3 class="font-bold text-sm text-slate-800 mb-1.5">Control de Empuje Axial en Rodamiento</h3>
+                <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                  El rodamiento axial de contacto angular del grupo turbogenerador soporta una carga máxima continua de <span class="font-mono font-bold">F<sub>a</sub> ≤ 450 N</span>. Operando a <span class="font-mono font-bold">H = 100 m</span> y diámetro de chorro <span class="font-mono font-bold">d<sub>j</sub> = 60 mm</span>, ajusta la geometría del cangilón (<span class="font-mono font-bold">α<sub>1</sub>, β<sub>2</sub></span>) y giro <span class="font-mono font-bold">N</span> para lograr <span class="font-mono font-bold">P ≥ 105 kW</span> sin superar el límite axial y manteniendo D/d<sub>j</sub> ≥ 6.
+                </p>
+                <ul class="text-[11px] font-mono bg-white p-2.5 rounded-lg border border-slate-200 space-y-1 text-slate-700">
+                  <li>• H = 100 m (±2 m), d<sub>j</sub> = 60 mm (±1 mm)</li>
+                  <li>• Potencia eje: P ≥ 105.0 kW</li>
+                  <li>• Límite empuje axial: F<sub>a</sub> ≤ 450 N</li>
+                  <li>• Sin interferencia: D / d<sub>j</sub> ≥ 6.0</li>
+                </ul>
+              </div>
+              <button onclick="verifyChallenge(3)" class="w-full py-2 px-3 rounded-lg bg-[#005596] hover:bg-[#002855] text-white text-xs font-semibold transition cursor-pointer shadow-xs">
+                Verificar Diseño Caso 3
+              </button>
+              <div id="feedbackChallenge3" class="hidden text-xs p-2.5 rounded-lg border"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- PIE DE PÁGINA ACADÉMICO -->
+  <footer class="bg-white border-t border-slate-200 py-2.5 px-4 text-center text-xs text-slate-500">
+    Universidad EAFIT • Departamento de Ingeniería Mecánica • Asignatura <strong>CI3001 - Termofluidos 2</strong> • Material Didáctico Interactivo de Turbomaquinaria Hidráulica.
+  </footer>
+
+  <!-- LÓGICA DE FÍSICA, RENDERIZADO CANVAS E INTERACTIVIDAD -->
+  <script>
+    /**
+     * =========================================================================
+     * MODELO FÍSICO Y SIMULACIÓN NUMÉRICA DE TURBINA TURGO
+     * Asignatura: CI3001 - Termofluidos 2 (Universidad EAFIT)
+     * =========================================================================
+     */
+
+    // Constantes físicas estándar
+    const CONSTANTS = {
+      g: 9.81,       // Aceleración gravitacional [m/s²]
+      rho: 998.2,    // Densidad del agua a 20°C [kg/m³]
+      Cv: 0.98       // Coeficiente de velocidad de la tobera de aguja
+    };
+
+    // Estado global del simulador
+    const state = {
+      H: 90,          // Altura neta [m]
+      dj_mm: 55,      // Diámetro del chorro [mm]
+      D: 0.50,        // Diámetro medio del rodete [m]
+      N: 830,         // Velocidad angular [RPM] (≈ óptimo del modelo nominal)
+      alpha1_deg: 20, // Ángulo de ataque del chorro [°]
+      beta2_deg: 18,  // Ángulo de salida relativo del cangilón [°]
+      k: 0.92,        // Factor de velocidad relativa (W2 / W1)
+      showVectors: true,
+      showForces: true,
+      slowMo: false,
+      paused: false,
+      activeTab: 'tab-sim',
+      rotorAngle: 0,  // Ángulo acumulado del rodete [rad]
+      particles: []   // Partículas de fluido para animación
+    };
+
+    // Parámetros del modelo de interferencia chorro–cangilón
+    const RATIO_MIN = 6.0;    // D/dj mínimo sin interferencia
+    const INTERF_MAX = 0.35;  // reducción máxima relativa de k cuando D/dj → 0
+
+    // Velocidad periférica de embalamiento (Fu = 0), solución cerrada del modelo
+    function runawayU(V1, alpha1, beta2, kEff) {
+      const c = kEff * Math.cos(beta2);
+      return V1 * Math.cos(alpha1) + (c * V1 * Math.sin(alpha1)) / Math.sqrt(1 - c * c);
+    }
+
+    // Velocidad periférica que maximiza P(U) = ρQ·U·ΔVu (búsqueda por sección áurea)
+    function optimalU(V1, alpha1, beta2, kEff) {
+      const V1u = V1 * Math.cos(alpha1);
+      const V1a = V1 * Math.sin(alpha1);
+      const c = kEff * Math.cos(beta2);
+      const f = (U) => { const w = V1u - U; return U * (w + c * Math.hypot(w, V1a)); };
+      let lo = 0, hi = runawayU(V1, alpha1, beta2, kEff);
+      const gr = (Math.sqrt(5) - 1) / 2;
+      let x1 = hi - gr * (hi - lo), x2 = lo + gr * (hi - lo);
+      for (let i = 0; i < 60; i++) {
+        if (f(x1) < f(x2)) { lo = x1; x1 = x2; x2 = lo + gr * (hi - lo); }
+        else { hi = x2; x2 = x1; x1 = hi - gr * (hi - lo); }
+      }
+      return (lo + hi) / 2;
+    }
+
+    // Resultados calculados del estado actual
+    let physics = {};
+
+    /**
+     * Calcula todas las variables termohidráulicas y mecánicas para un conjunto de parámetros dado.
+     */
+    function computeTurgoPhysics(params = state) {
+      const { H, dj_mm, D, N, alpha1_deg, beta2_deg, k } = params;
+      const { g, rho, Cv } = CONSTANTS;
+
+      const dj = dj_mm / 1000.0; // [m]
+      const R = D / 2.0;         // Radio medio [m]
+      const alpha1 = (alpha1_deg * Math.PI) / 180.0;
+      const beta2 = (beta2_deg * Math.PI) / 180.0;
+
+      // 1. Velocidad absoluta del chorro a la salida de la tobera (Torricelli con Cv)
+      const V1 = Cv * Math.sqrt(2 * g * H);
+
+      // 2. Área del chorro y caudal volumétrico acoplado
+      const Aj = (Math.PI * dj * dj) / 4.0;
+      const Q = Aj * V1;          // [m³/s]
+      const m_dot = rho * Q;      // Flujo másico [kg/s]
+
+      // 3. Velocidad angular y velocidad periférica del cangilón
+      const omega = (2 * Math.PI * N) / 60.0; // [rad/s]
+      const U = omega * R;                    // [m/s]
+
+      // Relación cinemática de velocidades phi = U / V1
+      const phi = V1 > 0 ? U / V1 : 0;
+
+      // 4. Triángulo de velocidades a la ENTRADA (1)
+      const V1u = V1 * Math.cos(alpha1); // Componente tangencial absoluta entrada
+      const V1a = V1 * Math.sin(alpha1); // Componente axial absoluta entrada
+
+      const W1u = V1u - U;               // Componente tangencial relativa entrada
+      const W1a = V1a;                   // Componente axial relativa entrada
+      const W1 = Math.hypot(W1u, W1a);   // Magnitud velocidad relativa entrada
+      const beta1 = Math.atan2(W1a, W1u); // Ángulo relativo de entrada [rad]
+
+      // 5. Triángulo de velocidades a la SALIDA (2)
+      // En un cangilón Turgo, el fluido entra por un lado (W1u > 0) y es deflectado
+      // hacia el lado opuesto saliendo con componente tangencial relativa negativa (-W2*cos(beta2))
+      // y manteniendo el sentido axial (+W2*sin(beta2)).
+      // Pérdida por interferencia chorro–cangilón cuando D/dj < RATIO_MIN (penaliza k)
+      const ratioDdj = D / dj;
+      const interf = ratioDdj < RATIO_MIN ? INTERF_MAX * (1 - ratioDdj / RATIO_MIN) : 0;
+      const k_eff = k * (1 - interf);
+      const W2 = k_eff * W1;
+      const W2u = -W2 * Math.cos(beta2); // En el marco relativo, opuesta a U
+      const W2a = W2 * Math.sin(beta2);  // Continúa cruzando axialmente el rodete
+
+      const V2u = U + W2u;               // Componente tangencial absoluta salida
+      const V2a = W2a;                   // Componente axial absoluta salida
+      const V2 = Math.hypot(V2u, V2a);   // Magnitud velocidad absoluta salida
+
+      // 6. Fuerzas hidrodinámicas ejercidas por el chorro sobre el cangilón
+      // Nota: Si U > V1u (embalamiento forzado), W1u se vuelve negativo; mantenemos física consistente
+      const Fu = m_dot * (V1u - V2u);    // Fuerza tangencial motora [N]
+      const Fa = m_dot * (V1a - V2a);    // Fuerza de empuje axial [N]
+      const Fres = Math.hypot(Fu, Fa);   // Fuerza resultante [N]
+
+      // 7. Torque, Potencia y Eficiencia
+      const Torque = Fu * R;             // [N·m]
+      const Power = Torque * omega;      // Potencia mecánica en el eje [W]
+      const P_hid = rho * g * Q * H;     // Potencia hidráulica disponible [W]
+      const eta_h = P_hid > 0 ? Math.max(0, (Power / P_hid) * 100) : 0;
+
+      // 8. Punto óptimo (máx. de P respecto a U) y embalamiento (Fu = 0), ambos del propio modelo
+      const U_opt = optimalU(V1, alpha1, beta2, k_eff);
+      const phi_opt = V1 > 0 ? U_opt / V1 : 0;
+      const N_opt = R > 0 ? (U_opt * 60) / (2 * Math.PI * R) : 0;
+      const U_run = runawayU(V1, alpha1, beta2, k_eff);
+      const N_runaway = R > 0 ? (U_run * 60) / (2 * Math.PI * R) : 0;
+
+      // Relación geométrica D / dj
+      const ratio_D_dj = D / dj;
+
+      return {
+        dj, R, alpha1, beta2,
+        V1, Q, m_dot, omega, U, phi,
+        V1u, V1a, W1u, W1a, W1, beta1,
+        W2, W2u, W2a, V2u, V2a, V2,
+        Fu, Fa, Fres,
+        Torque, Power, P_hid, eta_h,
+        phi_opt, U_opt, N_opt, N_runaway, U_run,
+        k_eff, interf,
+        ratio_D_dj
+      };
+    }
+
+    /**
+     * Actualiza todos los elementos DOM (KPIs, tablas, ecuaciones) con el estado físico actual.
+     */
+    function updateUI() {
+      physics = computeTurgoPhysics(state);
+
+      // Etiquetas de sliders
+      document.getElementById('valH').textContent = state.H.toFixed(0);
+      document.getElementById('valDj').textContent = state.dj_mm.toFixed(0);
+      document.getElementById('valQ_coupled').textContent = physics.Q.toFixed(4);
+      document.getElementById('valQLs').textContent = (physics.Q * 1000).toFixed(1);
+      document.getElementById('valD').textContent = state.D.toFixed(2);
+      document.getElementById('valN').textContent = state.N.toFixed(0);
+      document.getElementById('valAlpha1').textContent = state.alpha1_deg.toFixed(1);
+      document.getElementById('valBeta2').textContent = state.beta2_deg.toFixed(1);
+      document.getElementById('valK').textContent = state.k.toFixed(2);
+
+      // Etiqueta de N óptimo en slider
+      document.getElementById('lblNopt').textContent = `Óptimo: ~${Math.round(physics.N_opt)} RPM`;
+      document.getElementById('lblNrun').textContent = `Embalamiento (modelo ideal, Fu = 0): ~${Math.round(physics.N_runaway)} RPM. En máquinas reales es menor por ventilación y fricción de disco.`;
+      const sliderN = document.getElementById('sliderN');
+      const suggestedMaxN = Math.max(2200, Math.ceil((physics.N_runaway * 1.1) / 100) * 100);
+      if (Number(sliderN.max) !== suggestedMaxN) {
+        sliderN.max = suggestedMaxN;
+        document.getElementById('lblNmax').textContent = suggestedMaxN;
+        if (state.N > suggestedMaxN) {
+          state.N = suggestedMaxN;
+          sliderN.value = suggestedMaxN;
+          document.getElementById('valN').textContent = suggestedMaxN;
+          physics = computeTurgoPhysics(state);
+        }
+      }
+
+      // Alerta relación D/dj
+      const ratioEl = document.getElementById('valRatioDdj');
+      const alertBox = document.getElementById('ratioAlert');
+      const alertBase = 'mt-1.5 text-[11px] px-2.5 py-1 rounded-lg border flex items-center justify-between ';
+      const rDj = physics.ratio_D_dj;
+      if (rDj < RATIO_MIN) {
+        ratioEl.textContent = `${rDj.toFixed(2)} (Interferencia: k efectivo = ${physics.k_eff.toFixed(2)})`;
+        alertBox.className = alertBase + 'bg-rose-50 border-rose-300 text-rose-800 font-semibold';
+      } else if (rDj <= 10) {
+        ratioEl.textContent = `${rDj.toFixed(2)} (Rango recomendado 6–10)`;
+        alertBox.className = alertBase + 'bg-emerald-50 border-emerald-200 text-emerald-800';
+      } else {
+        ratioEl.textContent = `${rDj.toFixed(2)} (> 10: relación típica de Pelton)`;
+        alertBox.className = alertBase + 'bg-sky-50 border-sky-200 text-sky-800';
+      }
+
+      // KPIs superiores
+      document.getElementById('kpiV1').textContent = physics.V1.toFixed(2);
+      document.getElementById('kpiU').textContent = physics.U.toFixed(2);
+      document.getElementById('kpiPhi').textContent = physics.phi.toFixed(3);
+      document.getElementById('kpiPhiOpt').textContent = physics.phi_opt.toFixed(3);
+
+      const badgePhi = document.getElementById('badgePhi');
+      const diffPhi = Math.abs(physics.phi - physics.phi_opt);
+      if (state.N === 0) {
+        badgePhi.textContent = 'Bloqueado';
+        badgePhi.className = 'text-[11px] px-1.5 rounded bg-slate-200 text-slate-700 font-semibold';
+      } else if (diffPhi <= 0.04) {
+        badgePhi.textContent = 'Zona Óptima';
+        badgePhi.className = 'text-[11px] px-1.5 rounded bg-emerald-100 text-emerald-800 font-semibold';
+      } else if (physics.phi < physics.phi_opt) {
+        badgePhi.textContent = 'Sub-velocidad';
+        badgePhi.className = 'text-[11px] px-1.5 rounded bg-amber-100 text-amber-800 font-semibold';
+      } else {
+        badgePhi.textContent = 'Sobre-velocidad';
+        badgePhi.className = 'text-[11px] px-1.5 rounded bg-orange-100 text-orange-800 font-semibold';
+      }
+
+      document.getElementById('kpiFu').textContent = (physics.Fu / 1000).toFixed(2);
+      document.getElementById('kpiFa').textContent = (physics.Fa / 1000).toFixed(2);
+      document.getElementById('kpiTorque').textContent = physics.Torque.toFixed(1);
+      document.getElementById('kpiOmega').textContent = physics.omega.toFixed(1);
+      document.getElementById('kpiPower').textContent = (physics.Power / 1000).toFixed(2);
+      document.getElementById('kpiPhid').textContent = (physics.P_hid / 1000).toFixed(1);
+      document.getElementById('kpiEta').textContent = physics.eta_h.toFixed(1);
+
+      // Tabla de Vista 2 (Triángulos de velocidades)
+      document.getElementById('tblV1').textContent = physics.V1.toFixed(2);
+      document.getElementById('tblW1').textContent = physics.W1.toFixed(2);
+      document.getElementById('tblV1u').textContent = physics.V1u.toFixed(2);
+      document.getElementById('tblV1a').textContent = physics.V1a.toFixed(2);
+      document.getElementById('tblBeta1').textContent = ((physics.beta1 * 180) / Math.PI).toFixed(1);
+
+      document.getElementById('tblV2').textContent = physics.V2.toFixed(2);
+      document.getElementById('tblW2').textContent = physics.W2.toFixed(2);
+      document.getElementById('tblV2u').textContent = physics.V2u.toFixed(2);
+      document.getElementById('tblV2a').textContent = physics.V2a.toFixed(2);
+      document.getElementById('tblBeta2').textContent = state.beta2_deg.toFixed(1);
+
+      // Ecuaciones de Volumen de Control (Vista 2)
+      document.getElementById('eqV1').textContent = physics.V1.toFixed(2);
+      document.getElementById('eqU').textContent = physics.U.toFixed(2);
+      document.getElementById('eqW1u').textContent = physics.W1u.toFixed(2);
+      document.getElementById('eqW1').textContent = physics.W1.toFixed(2);
+      document.getElementById('eqW2').textContent = physics.W2.toFixed(2);
+      document.getElementById('eqFu').textContent = physics.Fu.toFixed(1);
+      document.getElementById('eqFa').textContent = physics.Fa.toFixed(1);
+      document.getElementById('eqT').textContent = physics.Torque.toFixed(1);
+      document.getElementById('eqP').textContent = (physics.Power / 1000).toFixed(2);
+      document.getElementById('eqEta').textContent = physics.eta_h.toFixed(1);
+
+      refreshChallenges();
+
+      // Redibujar vistas estáticas/semi-dinámicas si están activas
+      if (state.activeTab === 'tab-vec') drawVelocityTriangles();
+      if (state.activeTab === 'tab-curves') drawCharacteristicCurves();
+    }
+
+    /**
+     * =========================================================================
+     * UTILIDADES DE DIBUJO EN CANVAS 2D (HiDPI & FLECHAS VECTORIALES)
+     * =========================================================================
+     */
+    function prepareCanvas(canvas) {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      const w = Math.max(10, Math.floor(rect.width));
+      const h = Math.max(10, Math.floor(rect.height));
+      if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w, h };
+    }
+
+    function drawArrow(ctx, x1, y1, x2, y2, color, width = 2.5, label = '', labelOffset = { x: 0, y: -8 }, dashed = false) {
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const len = Math.hypot(dx, dy);
+      if (len < 2) return;
+
+      const angle = Math.atan2(dy, dx);
+      const headLen = Math.min(11, Math.max(6, len * 0.22));
+
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = width;
+      ctx.lineCap = 'round';
+      if (dashed) ctx.setLineDash([5, 4]);
+
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+
+      ctx.setLineDash([]);
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - headLen * Math.cos(angle - Math.PI / 6), y2 - headLen * Math.sin(angle - Math.PI / 6));
+      ctx.lineTo(x2 - headLen * Math.cos(angle + Math.PI / 6), y2 - headLen * Math.sin(angle + Math.PI / 6));
+      ctx.closePath();
+      ctx.fill();
+
+      if (label) {
+        ctx.font = 'bold 12px "JetBrains Mono", monospace';
+        const mx = (x1 + x2) / 2 + labelOffset.x;
+        const my = (y1 + y2) / 2 + labelOffset.y;
+        // Fondo sutil para legibilidad
+        const metrics = ctx.measureText(label);
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
+        ctx.fillRect(mx - 3, my - 11, metrics.width + 6, 15);
+        ctx.fillStyle = color;
+        ctx.fillText(label, mx, my);
+      }
+      ctx.restore();
+    }
+
+    /**
+     * =========================================================================
+     * VISTA 1: SIMULACIÓN DINÁMICA (RODETE + CANGILÓN EN CORTE AXIAL-TANGENCIAL)
+     * =========================================================================
+     */
+    function initParticles() {
+      state.particles = [];
+      for (let i = 0; i < 65; i++) {
+        state.particles.push({
+          t: Math.random(),
+          offset: (Math.random() - 0.5) * 0.8
+        });
+      }
+    }
+
+    function drawSimulationView(dt) {
+      const canvas = document.getElementById('canvasSim');
+      if (!canvas) return;
+      const { ctx, w, h } = prepareCanvas(canvas);
+
+      // Fondo técnico de laboratorio oscuro con cuadrícula milimetrada
+      ctx.fillStyle = '#0b1324';
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.06)';
+      ctx.lineWidth = 1;
+      const gridStep = 28;
+      for (let x = 0; x < w; x += gridStep) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+      }
+      for (let y = 0; y < h; y += gridStep) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+      }
+
+      // Actualizar ángulo de giro del rodete
+      if (!state.paused) {
+        const timeScale = state.slowMo ? 0.12 : 0.45;
+        // Escalamos visualmente omega para que sea claramente apreciable sin efecto estroboscópico
+        const visualOmega = Math.min(18, physics.omega * 0.085);
+        state.rotorAngle += visualOmega * dt * timeScale;
+
+        // Actualizar partículas de flujo
+        const speedFactor = (0.6 + (physics.V1 / 60) * 1.1) * timeScale;
+        for (const p of state.particles) {
+          p.t += dt * speedFactor;
+          if (p.t > 1) {
+            p.t -= 1;
+            p.offset = (Math.random() - 0.5) * 0.85;
+          }
+        }
+      }
+
+      // Dividir canvas en dos paneles pedagógicos:
+      // Panel Izquierdo (46%): Vista Frontal del Rodete Turgo e Inyector de Aguja
+      // Panel Derecho (54%): Vista de Sección del Cangilón (Plano Tangencial-Axial)
+      const splitX = Math.floor(w * 0.46);
+
+      // Línea divisoria central
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(splitX, 14);
+      ctx.lineTo(splitX, h - 14);
+      ctx.stroke();
+
+      drawFrontRunnerPanel(ctx, 0, 0, splitX, h);
+      drawBucketCrossSectionPanel(ctx, splitX, 0, w - splitX, h);
+    }
+
+    /**
+     * Subpanel 1A: Vista frontal del rodete giratorio e inyector de aguja
+     */
+    function drawFrontRunnerPanel(ctx, ox, oy, pw, ph) {
+      ctx.save();
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = 'bold 11px "Inter", sans-serif';
+      ctx.fillText('A. VISTA FRONTAL DEL RODETE E INYECTOR', ox + 14, oy + 22);
+
+      const cx = ox + pw * 0.54;
+      const cy = oy + ph * 0.54;
+
+      // Radio visual proporcional a D (0.20m a 1.50m)
+      const minR = Math.min(pw, ph) * 0.18;
+      const maxR = Math.min(pw, ph) * 0.34;
+      const normD = (state.D - 0.2) / (1.5 - 0.2);
+      const R_vis = minR + normD * (maxR - minR);
+
+      // Número de cangilones típico en Turgo (18 a 22)
+      const numBuckets = 18;
+
+      // Círculo primitivo (diámetro medio D)
+      ctx.strokeStyle = 'rgba(0, 163, 224, 0.28)';
+      ctx.setLineDash([4, 4]);
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.arc(cx, cy, R_vis, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Dibujar los cangilones asimétricos alrededor del disco
+      for (let i = 0; i < numBuckets; i++) {
+        const theta = state.rotorAngle + (i * 2 * Math.PI) / numBuckets;
+        const bx = cx + R_vis * Math.cos(theta);
+        const by = cy + R_vis * Math.sin(theta);
+
+        ctx.save();
+        ctx.translate(bx, by);
+        ctx.rotate(theta + Math.PI / 2);
+
+        // Forma de cuchara profunda Turgo
+        const bLen = R_vis * 0.26;
+        const bThick = R_vis * 0.13;
+        ctx.fillStyle = i % 2 === 0 ? '#334155' : '#475569';
+        ctx.strokeStyle = '#94a3b8';
+        ctx.lineWidth = 1.2;
+
+        ctx.beginPath();
+        ctx.moveTo(-bLen * 0.5, -bThick);
+        ctx.quadraticCurveTo(0, bThick * 1.4, bLen * 0.6, -bThick * 0.6);
+        ctx.quadraticCurveTo(0, bThick * 0.3, -bLen * 0.5, -bThick);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Disco central (cubo del rodete) y eje
+      const hubGrad = ctx.createRadialGradient(cx - 5, cy - 5, 4, cx, cy, R_vis * 0.72);
+      hubGrad.addColorStop(0, '#475569');
+      hubGrad.addColorStop(1, '#1e293b');
+      ctx.fillStyle = hubGrad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, R_vis * 0.72, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Eje central
+      ctx.fillStyle = '#cbd5e1';
+      ctx.beginPath();
+      ctx.arc(cx, cy, R_vis * 0.16, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.arc(cx, cy, R_vis * 0.06, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Inyector de aguja (Tobera) disparando tangencialmente en la parte superior
+      const impactX = cx;
+      const impactY = cy - R_vis;
+      const nozzleX = ox + 26;
+      const nozzleY = impactY - 12;
+
+      // Grosor visual del chorro proporcional a dj
+      const jetThick = Math.max(4, Math.min(18, (state.dj_mm / 140) * 18));
+
+      // Chorro de agua desde la tobera hasta el rodete + dispersión tras el impacto
+      const jetGrad = ctx.createLinearGradient(nozzleX + 42, nozzleY, impactX + 35, impactY + 12);
+      jetGrad.addColorStop(0, '#38bdf8');
+      jetGrad.addColorStop(0.65, '#0284c7');
+      jetGrad.addColorStop(1, 'rgba(56, 189, 248, 0.15)');
+
+      ctx.strokeStyle = jetGrad;
+      ctx.lineWidth = jetThick;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(nozzleX + 42, nozzleY);
+      ctx.lineTo(impactX, impactY);
+      ctx.quadraticCurveTo(impactX + 25, impactY + 6, impactX + 42, impactY + 26);
+      ctx.stroke();
+
+      // Cuerpo metálico de la tobera y aguja reguladora (Spear valve)
+      ctx.save();
+      const jetAngle = Math.atan2(impactY - nozzleY, impactX - (nozzleX + 42));
+      ctx.translate(nozzleX, nozzleY);
+      ctx.rotate(jetAngle);
+
+      // Carcasa de la tobera
+      ctx.fillStyle = '#64748b';
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(0, -16);
+      ctx.lineTo(32, -16);
+      ctx.lineTo(44, -jetThick * 0.65);
+      ctx.lineTo(44, jetThick * 0.65);
+      ctx.lineTo(32, 16);
+      ctx.lineTo(0, 16);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Aguja interna (se retrae cuando dj aumenta)
+      const needleShift = ((state.dj_mm - 15) / 125) * 16;
+      ctx.fillStyle = '#f2a900';
+      ctx.beginPath();
+      ctx.moveTo(-4 - needleShift, -4);
+      ctx.lineTo(34 - needleShift, -4);
+      ctx.lineTo(48 - needleShift, 0);
+      ctx.lineTo(34 - needleShift, 4);
+      ctx.lineTo(-4 - needleShift, 4);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      // Indicador sentido de giro (ω)
+      if (state.N > 0) {
+        ctx.strokeStyle = '#10b981';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(cx, cy, R_vis * 0.45, -Math.PI * 0.75, -Math.PI * 0.15);
+        ctx.stroke();
+        const tipX = cx + R_vis * 0.45 * Math.cos(-Math.PI * 0.15);
+        const tipY = cy + R_vis * 0.45 * Math.sin(-Math.PI * 0.15);
+        ctx.fillStyle = '#10b981';
+        ctx.beginPath();
+        ctx.arc(tipX, tipY, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.font = '600 11px "JetBrains Mono", monospace';
+        ctx.fillText(`N = ${state.N} RPM`, cx - 38, cy + R_vis * 0.45 + 16);
+      } else {
+        ctx.fillStyle = '#f87171';
+        ctx.font = 'bold 11px "JetBrains Mono", monospace';
+        ctx.fillText('ROTOR BLOQUEADO (N = 0)', cx - 68, cy + R_vis + 24);
+      }
+
+      // Etiqueta diámetro D
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = '11px "JetBrains Mono", monospace';
+      ctx.fillText(`D = ${state.D.toFixed(2)} m`, ox + 14, ph - 16);
+      ctx.restore();
+    }
+
+    /**
+     * Subpanel 1B: Vista desarrollada del cangilón en el plano Tangencial (u) - Axial (a)
+     * Muestra claramente cómo el chorro entra a α₁ por un lado y sale a β₂ por el opuesto.
+     */
+    function drawBucketCrossSectionPanel(ctx, ox, oy, pw, ph) {
+      ctx.save();
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = 'bold 11px "Inter", sans-serif';
+      ctx.fillText('B. CORTE DEL CANGILÓN (PLANO TANGENCIAL u – AXIAL a)', ox + 16, oy + 22);
+
+      // Ejes de referencia en esquina superior derecha del subpanel
+      const axX = ox + pw - 78;
+      const axY = oy + 46;
+      drawArrow(ctx, axX, axY, axX + 42, axY, '#10b981', 1.8, '+u (Giro)', { x: -16, y: -6 });
+      drawArrow(ctx, axX, axY, axX, axY + 42, '#f59e0b', 1.8, '+a (Axial)', { x: 6, y: 4 });
+
+      // Centro del cangilón (fijo en el corte transversal)
+      const bx = ox + pw * 0.50;
+      const by = oy + ph * 0.53;
+
+      // Dimensiones del perfil curvo del cangilón Turgo
+      const bWidth = Math.min(pw * 0.34, 130);
+      const bHeight = Math.min(ph * 0.44, 175);
+
+      // Puntos clave de la superficie cóncava del álabe:
+      // Borde de ataque (arriba-izquierda): (inX, inY)
+      // Fondo de la cuchara (derecha): (midX, midY)
+      // Borde de salida (abajo-izquierda): (outX, outY)
+      const inX = bx - bWidth * 0.35;
+      const inY = by - bHeight * 0.48;
+      const midX = bx + bWidth * 0.55;
+      const midY = by;
+      const outX = bx - bWidth * 0.30;
+      const outY = by + bHeight * 0.48;
+
+      // Dibujar el perfil sólido del cangilón Turgo (cuchara asimétrica profunda)
+      ctx.save();
+      const metalGrad = ctx.createLinearGradient(inX, inY, midX + 20, outY);
+      metalGrad.addColorStop(0, '#94a3b8');
+      metalGrad.addColorStop(0.5, '#cbd5e1');
+      metalGrad.addColorStop(1, '#64748b');
+
+      ctx.fillStyle = metalGrad;
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 2;
+
+      ctx.beginPath();
+      ctx.moveTo(inX, inY);
+      // Cara cóncava interna
+      ctx.bezierCurveTo(bx + bWidth * 0.35, by - bHeight * 0.38, bx + bWidth * 0.35, by + bHeight * 0.38, outX, outY);
+      // Espesor de salida y cara convexa externa
+      ctx.lineTo(outX + 12, outY + 6);
+      ctx.bezierCurveTo(midX + 18, by + bHeight * 0.44, midX + 18, by - bHeight * 0.44, inX + 12, inY - 6);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      // Trayectoria del chorro incidente (entra por el lado superior-izquierdo a ángulo alpha1)
+      const alpha1 = physics.alpha1;
+      const beta2 = physics.beta2;
+      const jetLenIn = Math.min(pw * 0.32, 125);
+      const startX = inX - jetLenIn * Math.cos(alpha1);
+      const startY = inY - jetLenIn * Math.sin(alpha1);
+
+      // Dirección de salida absoluta o relativa visualizada
+      const jetLenOut = Math.min(pw * 0.30, 115);
+      const endX = outX - jetLenOut * Math.cos(beta2);
+      const endY = outY + jetLenOut * Math.sin(beta2);
+
+      const jetWidth = Math.max(8, Math.min(22, (state.dj_mm / 140) * 22));
+
+      // Lámina de agua continua guiada por la curvatura del cangilón
+      ctx.save();
+      ctx.strokeStyle = 'rgba(0, 163, 224, 0.35)';
+      ctx.lineWidth = jetWidth;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(startX, startY);
+      ctx.lineTo(inX + 4, inY + 4);
+      ctx.bezierCurveTo(bx + bWidth * 0.28, by - bHeight * 0.32, bx + bWidth * 0.28, by + bHeight * 0.32, outX + 4, outY - 4);
+      ctx.lineTo(endX, endY);
+      ctx.stroke();
+      ctx.restore();
+
+      // Partículas animadas siguiendo exactamente la curva de deflexión del fluido
+      for (const p of state.particles) {
+        let px, py;
+        const off = p.offset * (jetWidth * 0.36);
+        if (p.t < 0.32) {
+          // Tramo 1: Chorro libre entrando
+          const u = p.t / 0.32;
+          px = startX + (inX - startX) * u - off * Math.sin(alpha1);
+          py = startY + (inY - startY) * u + off * Math.cos(alpha1);
+        } else if (p.t < 0.72) {
+          // Tramo 2: Curvatura dentro del cangilón (Bezier cuadrática/cúbica)
+          const u = (p.t - 0.32) / 0.40;
+          const p0 = { x: inX, y: inY };
+          const p1 = { x: bx + bWidth * 0.34, y: by };
+          const p2 = { x: outX, y: outY };
+          px = (1 - u) * (1 - u) * p0.x + 2 * (1 - u) * u * p1.x + u * u * p2.x - off * 0.6;
+          py = (1 - u) * (1 - u) * p0.y + 2 * (1 - u) * u * p1.y + u * u * p2.y;
+        } else {
+          // Tramo 3: Descarga por el lado opuesto
+          const u = (p.t - 0.72) / 0.28;
+          px = outX + (endX - outX) * u + off * Math.sin(beta2);
+          py = outY + (endY - outY) * u + off * Math.cos(beta2);
+        }
+
+        ctx.fillStyle = p.t < 0.72 ? '#7dd3fc' : '#bae6fd';
+        ctx.beginPath();
+        ctx.arc(px, py, 2.3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Cota visual del ángulo de ataque alpha1
+      ctx.strokeStyle = 'rgba(255,255,255,0.4)';
+      ctx.setLineDash([3, 3]);
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(inX - 65, inY);
+      ctx.lineTo(inX + 10, inY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = '11px "JetBrains Mono", monospace';
+      ctx.fillText(`α₁ = ${state.alpha1_deg.toFixed(1)}°`, inX - 78, inY - 6);
+      ctx.fillText(`β₂ = ${state.beta2_deg.toFixed(1)}°`, outX - 78, outY + 14);
+
+      // SUPERPOSICIÓN DE VECTORES DE VELOCIDAD (si está activado)
+      if (state.showVectors) {
+        const vScale = Math.min(2.3, (pw * 0.24) / Math.max(25, physics.V1));
+
+        // Entrada: V1, U, W1
+        const v1EndX = inX - 10 + physics.V1u * vScale * 0.75;
+        const v1EndY = inY - 12 + physics.V1a * vScale * 0.75;
+        drawArrow(ctx, inX - 10, inY - 12, v1EndX, v1EndY, '#00a3e0', 2.4, `V₁=${physics.V1.toFixed(1)}`, { x: -10, y: -10 });
+
+        if (physics.U > 0.5) {
+          drawArrow(ctx, inX - 10, inY - 12, inX - 10 + physics.U * vScale * 0.75, inY - 12, '#10b981', 2.4, `U=${physics.U.toFixed(1)}`, { x: -4, y: -8 });
+        }
+
+        // Salida: W2 y V2
+        const w2EndX = outX - 8 + physics.W2u * vScale * 0.75;
+        const w2EndY = outY + 10 + physics.W2a * vScale * 0.75;
+        drawArrow(ctx, outX - 8, outY + 10, w2EndX, w2EndY, '#f59e0b', 2.4, `W₂=${physics.W2.toFixed(1)}`, { x: -45, y: 14 });
+      }
+
+      // SUPERPOSICIÓN DE FUERZAS HIDRODINÁMICAS SOBRE EL CANGILÓN (si está activado)
+      if (state.showForces) {
+        const fOriginX = midX + 6;
+        const fOriginY = midY;
+        const fScale = Math.min(75, Math.max(22, (physics.Fres / 8000) * 65));
+        const fuLen = (physics.Fu / Math.max(1, physics.Fres)) * fScale;
+        const faLen = (physics.Fa / Math.max(1, physics.Fres)) * fScale;
+
+        // Fuerza tangencial Fu (+u)
+        drawArrow(ctx, fOriginX, fOriginY, fOriginX + fuLen, fOriginY, '#10b981', 2.2, `Fu=${(physics.Fu / 1000).toFixed(2)}kN`, { x: 4, y: -6 }, true);
+        // Fuerza axial Fa (+a)
+        drawArrow(ctx, fOriginX, fOriginY, fOriginX, fOriginY + faLen, '#f59e0b', 2.2, `Fa=${(physics.Fa / 1000).toFixed(2)}kN`, { x: 6, y: 6 }, true);
+        // Fuerza resultante Fres
+        drawArrow(ctx, fOriginX, fOriginY, fOriginX + fuLen, fOriginY + faLen, '#ef4444', 3.0, `Fres=${(physics.Fres / 1000).toFixed(2)}kN`, { x: 8, y: 12 });
+      }
+
+      ctx.restore();
+    }
+
+    /**
+     * =========================================================================
+     * VISTA 2: TRIÁNGULOS DE VELOCIDADES A ESCALA REAL
+     * =========================================================================
+     */
+    function drawVelocityTriangles() {
+      const canvas = document.getElementById('canvasTriangles');
+      if (!canvas) return;
+      const { ctx, w, h } = prepareCanvas(canvas);
+
+      ctx.fillStyle = '#0b1324';
+      ctx.fillRect(0, 0, w, h);
+
+      // Cuadrícula de referencia
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.08)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x < w; x += 25) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+      for (let y = 0; y < h; y += 25) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+      // Título y leyenda
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = 'bold 12px "Inter", sans-serif';
+      ctx.fillText('TRIÁNGULOS DE VELOCIDADES A ESCALA AUTOMÁTICA (V = U + W)', 16, 24);
+
+      ctx.font = '11px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#38bdf8'; ctx.fillText('■ Velocidad Absoluta (V₁, V₂)', 16, 44);
+      ctx.fillStyle = '#10b981'; ctx.fillText('■ Velocidad Periférica Álabe (U)', 225, 44);
+      ctx.fillStyle = '#f59e0b'; ctx.fillText('■ Velocidad Relativa (W₁, W₂)', 445, 44);
+
+      // Escala automática para que quepa perfectamente cualquier combinación de V1 y U
+      const maxVel = Math.max(physics.V1, physics.U, physics.W1, 20);
+      const scale = Math.min((w * 0.65) / maxVel, (h * 0.28) / Math.max(physics.V1a, 10));
+
+      // --- TRIÁNGULO DE ENTRADA (1) EN MITAD SUPERIOR ---
+      const inOriginX = w * 0.16;
+      const inOriginY = h * 0.26;
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = 'bold 11px "Inter", sans-serif';
+      ctx.fillText('ENTRADA AL CANGILÓN (Estación 1): V₁ = U + W₁', inOriginX, inOriginY - 18);
+
+      // Vector U (horizontal hacia la derecha)
+      const uEndX = inOriginX + physics.U * scale;
+      const uEndY = inOriginY;
+
+      // Vector V1 (desde origen hacia derecha-abajo con ángulo alpha1)
+      const v1EndX = inOriginX + physics.V1u * scale;
+      const v1EndY = inOriginY + physics.V1a * scale;
+
+      // Dibujar U, W1 y V1
+      if (physics.U > 0.2) {
+        drawArrow(ctx, inOriginX, inOriginY, uEndX, uEndY, '#10b981', 2.8, `U = ${physics.U.toFixed(1)} m/s`, { x: -25, y: -10 });
+      }
+      drawArrow(ctx, uEndX, uEndY, v1EndX, v1EndY, '#f59e0b', 2.8, `W₁ = ${physics.W1.toFixed(1)} m/s`, { x: 8, y: 0 });
+      drawArrow(ctx, inOriginX, inOriginY, v1EndX, v1EndY, '#38bdf8', 3.2, `V₁ = ${physics.V1.toFixed(1)} m/s`, { x: -55, y: 18 });
+
+      // --- TRIÁNGULO DE SALIDA (2) EN MITAD INFERIOR ---
+      const outOriginX = w * 0.45;
+      const outOriginY = h * 0.64;
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = 'bold 11px "Inter", sans-serif';
+      ctx.fillText('SALIDA DEL CANGILÓN (Estación 2): V₂ = U + W₂', w * 0.16, outOriginY - 22);
+
+      // Vector U (desde origen hacia la derecha)
+      const u2EndX = outOriginX + physics.U * scale;
+      const u2EndY = outOriginY;
+
+      // Vector W2 (parte desde la punta de U hacia la izquierda-abajo con ángulo beta2)
+      const v2EndX = u2EndX + physics.W2u * scale;
+      const v2EndY = u2EndY + physics.W2a * scale;
+
+      if (physics.U > 0.2) {
+        drawArrow(ctx, outOriginX, outOriginY, u2EndX, u2EndY, '#10b981', 2.8, `U = ${physics.U.toFixed(1)} m/s`, { x: -20, y: -10 });
+      }
+      drawArrow(ctx, u2EndX, u2EndY, v2EndX, v2EndY, '#f59e0b', 2.8, `W₂ = ${physics.W2.toFixed(1)} m/s`, { x: -20, y: 18 });
+      drawArrow(ctx, outOriginX, outOriginY, v2EndX, v2EndY, '#38bdf8', 3.2, `V₂ = ${physics.V2.toFixed(1)} m/s`, { x: -75, y: 4 });
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '10px "JetBrains Mono", monospace';
+      ctx.fillText(`Escala automática: 10 m/s = ${(10 * scale).toFixed(0)} px`, 16, h - 12);
+    }
+
+    /**
+     * =========================================================================
+     * VISTA 3: CURVAS CARACTERÍSTICAS P, T Y ETA VS RPM (N)
+     * =========================================================================
+     */
+    function drawCharacteristicCurves() {
+      const canvas = document.getElementById('canvasCurves');
+      if (!canvas) return;
+      const { ctx, w, h } = prepareCanvas(canvas);
+
+      ctx.fillStyle = '#0b1324';
+      ctx.fillRect(0, 0, w, h);
+
+      const padL = 62;
+      const padR = 62;
+      const padT = 44;
+      const padB = 46;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+
+      // Generar barrido de RPM desde 0 hasta embalamiento
+      const maxN = Math.max(state.N * 1.15, physics.N_runaway * 1.05, 200);
+      const samples = 90;
+      const data = [];
+      let maxP = 1;
+      let maxT = 1;
+
+      for (let i = 0; i <= samples; i++) {
+        const nVal = (maxN * i) / samples;
+        const res = computeTurgoPhysics({ ...state, N: nVal });
+        data.push({ N: nVal, P: res.Power / 1000, T: res.Torque, eta: res.eta_h, phi: res.phi });
+        if (res.Power / 1000 > maxP) maxP = res.Power / 1000;
+        if (res.Torque > maxT) maxT = res.Torque;
+      }
+
+      // Ejes y cuadrícula
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 5; i++) {
+        const y = padT + (plotH * i) / 5;
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + plotW, y); ctx.stroke();
+
+        // Etiquetas eje izquierdo: Eficiencia (0 a 100%)
+        const etaTick = 100 - i * 20;
+        ctx.fillStyle = '#38bdf8';
+        ctx.font = '10px "JetBrains Mono", monospace';
+        ctx.fillText(`${etaTick}%`, 16, y + 3);
+
+        // Etiquetas eje derecho: Potencia [kW]
+        const pTick = ((maxP * 1.1) * (5 - i)) / 5;
+        ctx.fillStyle = '#f2a900';
+        ctx.fillText(`${pTick.toFixed(0)} kW`, padL + plotW + 8, y + 3);
+      }
+
+      for (let i = 0; i <= 6; i++) {
+        const x = padL + (plotW * i) / 6;
+        ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + plotH); ctx.stroke();
+        const nTick = Math.round((maxN * i) / 6);
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '10px "JetBrains Mono", monospace';
+        ctx.fillText(`${nTick}`, x - 12, padT + plotH + 18);
+      }
+
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = 'bold 11px "Inter", sans-serif';
+      ctx.fillText('Velocidad de Giro N [RPM]', padL + plotW / 2 - 65, h - 10);
+
+      // Leyenda superior
+      ctx.font = 'bold 11px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#38bdf8'; ctx.fillText('— Eficiencia ηh [%]', padL, 22);
+      ctx.fillStyle = '#f2a900'; ctx.fillText('— Potencia P [kW]', padL + 165, 22);
+      ctx.fillStyle = '#10b981'; ctx.fillText('— Torque T (normalizado)', padL + 325, 22);
+
+      // Función auxiliar para trazar curva
+      function plotLine(getter, maxVal, color, width = 2.5) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = width;
+        ctx.beginPath();
+        data.forEach((pt, idx) => {
+          const x = padL + (pt.N / maxN) * plotW;
+          const val = Math.max(0, getter(pt));
+          const y = padT + plotH - (val / maxVal) * plotH;
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+      }
+
+      plotLine(d => d.eta, 100, '#38bdf8', 2.8);
+      plotLine(d => d.P, maxP * 1.1, '#f2a900', 2.8);
+      plotLine(d => d.T, maxT * 1.1, '#10b981', 2.2);
+
+      // Marca del N óptimo teórico del modelo
+      const optX = padL + (physics.N_opt / maxN) * plotW;
+      ctx.strokeStyle = 'rgba(16, 185, 129, 0.85)';
+      ctx.setLineDash([2, 4]);
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(optX, padT); ctx.lineTo(optX, padT + plotH); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#6ee7b7';
+      ctx.font = '10px "JetBrains Mono", monospace';
+      ctx.fillText(`N_opt ≈ ${Math.round(physics.N_opt)}`, Math.min(optX + 4, padL + plotW - 80), padT + plotH - 6);
+
+      // Línea vertical y puntos del estado actual de operación
+      const curX = padL + (state.N / maxN) * plotW;
+      ctx.strokeStyle = 'rgba(239, 68, 68, 0.75)';
+      ctx.setLineDash([4, 4]);
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(curX, padT);
+      ctx.lineTo(curX, padT + plotH);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Marcadores rojos sobre cada curva en el N actual
+      const curEtaY = padT + plotH - (Math.max(0, physics.eta_h) / 100) * plotH;
+      const curPY = padT + plotH - (Math.max(0, physics.Power / 1000) / (maxP * 1.1)) * plotH;
+      const curTY = padT + plotH - (Math.max(0, physics.Torque) / (maxT * 1.1)) * plotH;
+
+      [curEtaY, curPY, curTY].forEach(py => {
+        ctx.fillStyle = '#ef4444';
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(curX, py, 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      });
+
+      // Etiqueta flotante estado actual
+      ctx.fillStyle = '#fecaca';
+      ctx.font = 'bold 11px "JetBrains Mono", monospace';
+      ctx.fillText(`Operación: ${state.N} RPM (ϕ=${physics.phi.toFixed(2)})`, Math.min(curX + 8, padL + plotW - 185), padT + 16);
+    }
+
+    /**
+     * =========================================================================
+     * VISTA 4: RETOS DE LABORATORIO EAFIT (evaluación en vivo)
+     * =========================================================================
+     */
+    const challengeShown = { 1: false, 2: false, 3: false };
+    const Q_MAX_CASE2 = 0.185; // m³/s (185 L/s, caudal concesionado)
+
+    function evaluateChallenge(id) {
+      const kW = physics.Power / 1000;
+      let passed = false;
+      let msg = '';
+
+      if (id === 1) {
+        const okH = Math.abs(state.H - 120) <= 2;
+        const okN = Math.abs(state.N - 900) <= 5;
+        const okEta = physics.eta_h >= 88.0;
+        const okRatio = physics.ratio_D_dj >= 7.0;
+        passed = okH && okN && okEta && okRatio;
+        const dHint = ((physics.U_opt * 60) / (Math.PI * 900)).toFixed(2);
+        msg = passed
+          ? `✅ ¡Excelente diseño! Con D = ${state.D.toFixed(2)} m y N = ${state.N} RPM alcanzas ϕ = ${physics.phi.toFixed(3)}, ηh = ${physics.eta_h.toFixed(1)}% y D/dj = ${physics.ratio_D_dj.toFixed(1)}.`
+          : `⚠️ Ajustes pendientes: ${!okH ? 'Fija H = 120 m. ' : ''}${!okN ? 'Fija N = 900 RPM. ' : ''}${!okEta ? `Eficiencia actual ${physics.eta_h.toFixed(1)}% < 88% (el máximo se da con U ≈ ${physics.U_opt.toFixed(1)} m/s, es decir D ≈ ${dHint} m a 900 RPM; revisa también α₁, β₂ y k). ` : ''}${!okRatio ? `Reduce dj para lograr D/dj ≥ 7 (actual ${physics.ratio_D_dj.toFixed(1)}).` : ''}`;
+      } else if (id === 2) {
+        const okH = Math.abs(state.H - 65) <= 2;
+        const okQ = physics.Q <= Q_MAX_CASE2;
+        const okP = kW >= 95.0;
+        const okD = state.D <= 0.65;
+        const okRatio = physics.ratio_D_dj >= 6.0;
+        passed = okH && okQ && okP && okD && okRatio;
+        msg = passed
+          ? `✅ ¡Reto superado! P = ${kW.toFixed(1)} kW con Q = ${(physics.Q * 1000).toFixed(0)} L/s ≤ 185 L/s, D = ${state.D.toFixed(2)} m y D/dj = ${physics.ratio_D_dj.toFixed(2)}.`
+          : `⚠️ Ajustes pendientes: ${!okH ? 'Fija H = 65 m. ' : ''}${!okQ ? `Caudal ${(physics.Q * 1000).toFixed(0)} L/s > 185 L/s (reduce dj). ` : ''}${!okP ? `Potencia ${kW.toFixed(1)} kW < 95 kW (con el caudal permitido necesitas η alta: lleva N cerca de ${Math.round(physics.N_opt)} RPM). ` : ''}${!okD ? 'Reduce D ≤ 0.65 m. ' : ''}${!okRatio ? `D/dj = ${physics.ratio_D_dj.toFixed(2)} < 6.0.` : ''}`;
+      } else if (id === 3) {
+        const okH = Math.abs(state.H - 100) <= 2;
+        const okDj = Math.abs(state.dj_mm - 60) <= 1;
+        const okP = kW >= 105.0;
+        const okFa = physics.Fa <= 450.0;
+        const okRatio = physics.ratio_D_dj >= 6.0;
+        passed = okH && okDj && okP && okFa && okRatio;
+        msg = passed
+          ? `✅ ¡Diseño mecánico validado! Fa = ${physics.Fa.toFixed(0)} N ≤ 450 N y P = ${kW.toFixed(1)} kW.`
+          : `⚠️ Ajustes pendientes: ${!okH ? 'Fija H = 100 m. ' : ''}${!okDj ? 'Fija dj = 60 mm. ' : ''}${!okP ? `Potencia ${kW.toFixed(1)} kW < 105 kW (lleva N cerca de ${Math.round(physics.N_opt)} RPM). ` : ''}${!okFa ? `Empuje axial Fa = ${physics.Fa.toFixed(0)} N > 450 N (reduce α₁ o aumenta β₂, cuidando que no caiga la potencia). ` : ''}${!okRatio ? `D/dj = ${physics.ratio_D_dj.toFixed(2)} < 6.0 (hay pérdida por interferencia).` : ''}`;
+      }
+      return { passed, msg };
+    }
+
+    // Actualiza estado y retroalimentación de los tres retos con cada cambio de parámetros
+    function refreshChallenges() {
+      [1, 2, 3].forEach((id) => {
+        const fb = document.getElementById(`feedbackChallenge${id}`);
+        const st = document.getElementById(`statusChallenge${id}`);
+        if (!fb || !st) return;
+        const { passed, msg } = evaluateChallenge(id);
+        if (passed) {
+          st.textContent = '✓ Aprobado';
+          st.className = 'text-xs font-bold text-emerald-600';
+        } else if (challengeShown[id]) {
+          st.textContent = 'En progreso';
+          st.className = 'text-xs font-bold text-amber-600';
+        } else {
+          st.textContent = 'Pendiente';
+          st.className = 'text-xs font-bold text-slate-400';
+        }
+        if (challengeShown[id]) {
+          fb.className = passed
+            ? 'text-xs p-2.5 rounded-lg border bg-emerald-50 border-emerald-300 text-emerald-900 font-medium'
+            : 'text-xs p-2.5 rounded-lg border bg-amber-50 border-amber-300 text-amber-900';
+          fb.textContent = msg;
+        }
+      });
+    }
+
+    function verifyChallenge(id) {
+      challengeShown[id] = true;
+      refreshChallenges();
+    }
+
+    /**
+     * =========================================================================
+     * INICIALIZACIÓN Y EVENTOS DE INTERFAZ
+     * =========================================================================
+     */
+    function bindEvents() {
+      // Sliders
+      const sliderBindings = [
+        { id: 'sliderH', key: 'H', parse: parseFloat },
+        { id: 'sliderDj', key: 'dj_mm', parse: parseFloat },
+        { id: 'sliderD', key: 'D', parse: parseFloat },
+        { id: 'sliderN', key: 'N', parse: parseFloat },
+        { id: 'sliderAlpha1', key: 'alpha1_deg', parse: parseFloat },
+        { id: 'sliderBeta2', key: 'beta2_deg', parse: parseFloat },
+        { id: 'sliderK', key: 'k', parse: parseFloat }
+      ];
+
+      sliderBindings.forEach(({ id, key, parse }) => {
+        const el = document.getElementById(id);
+        el.addEventListener('input', () => {
+          state[key] = parse(el.value);
+          updateUI();
+        });
+      });
+
+      // Botón ajustar a eficiencia máxima óptima
+      document.getElementById('btnOptimum').addEventListener('click', () => {
+        const sl = document.getElementById('sliderN');
+        sl.value = Math.round(physics.N_opt);
+        state.N = parseFloat(sl.value);
+        updateUI();
+      });
+
+      // Botón rotor bloqueado (N=0)
+      document.getElementById('btnStall').addEventListener('click', () => {
+        state.N = 0;
+        document.getElementById('sliderN').value = 0;
+        updateUI();
+      });
+
+      // Botón restaurar valores nominales
+      document.getElementById('btnResetDefault').addEventListener('click', () => {
+        Object.assign(state, {
+          H: 90,
+          dj_mm: 55,
+          D: 0.50,
+          N: 830,
+          alpha1_deg: 20,
+          beta2_deg: 18,
+          k: 0.92
+        });
+        document.getElementById('sliderH').value = state.H;
+        document.getElementById('sliderDj').value = state.dj_mm;
+        document.getElementById('sliderD').value = state.D;
+        document.getElementById('sliderN').value = state.N;
+        document.getElementById('sliderAlpha1').value = state.alpha1_deg;
+        document.getElementById('sliderBeta2').value = state.beta2_deg;
+        document.getElementById('sliderK').value = state.k;
+        updateUI();
+      });
+
+      // Checkboxes de capas y control de animación
+      document.getElementById('chkVectors').addEventListener('change', (e) => {
+        state.showVectors = e.target.checked;
+      });
+      document.getElementById('chkForces').addEventListener('change', (e) => {
+        state.showForces = e.target.checked;
+      });
+      document.getElementById('chkSlowMo').addEventListener('change', (e) => {
+        state.slowMo = e.target.checked;
+      });
+      document.getElementById('btnPlayPause').addEventListener('click', () => {
+        state.paused = !state.paused;
+        document.getElementById('iconPlayPause').textContent = state.paused ? '▶' : '⏸';
+        document.getElementById('txtPlayPause').textContent = state.paused ? 'Reanudar' : 'Pausar';
+      });
+
+      // Pestañas de navegación
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-tab');
+          state.activeTab = target;
+
+          tabBtns.forEach(b => {
+            b.classList.remove('bg-[#002855]', 'text-white', 'shadow-sm');
+            b.classList.add('text-slate-600', 'hover:bg-slate-100');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('bg-[#002855]', 'text-white', 'shadow-sm');
+          btn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+          btn.setAttribute('aria-selected', 'true');
+
+          tabContents.forEach(tc => {
+            if (tc.id === target) tc.classList.remove('hidden');
+            else tc.classList.add('hidden');
+          });
+
+          // Renderizar inmediatamente el canvas de la pestaña recién abierta
+          if (target === 'tab-vec') drawVelocityTriangles();
+          if (target === 'tab-curves') drawCharacteristicCurves();
+        });
+      });
+
+      // Redimensionamiento responsivo
+      window.addEventListener('resize', () => {
+        if (state.activeTab === 'tab-vec') drawVelocityTriangles();
+        if (state.activeTab === 'tab-curves') drawCharacteristicCurves();
+      });
+    }
+
+    // Bucle principal de animación
+    let lastTimestamp = 0;
+    function animationLoop(timestamp) {
+      if (!lastTimestamp) lastTimestamp = timestamp;
+      const dt = Math.min(0.05, (timestamp - lastTimestamp) / 1000);
+      lastTimestamp = timestamp;
+
+      if (state.activeTab === 'tab-sim') {
+        drawSimulationView(dt);
+      }
+
+      requestAnimationFrame(animationLoop);
+    }
+
+    // Arranque seguro al cargar la ventana
+    window.onload = function () {
+      initParticles();
+      bindEvents();
+      updateUI();
+      requestAnimationFrame(animationLoop);
+    };
+  </script>
+</body>
+</html>
